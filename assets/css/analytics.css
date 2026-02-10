@@ -1,0 +1,315 @@
+/* ============================================
+   DataMap Pro - Analytics Page Styles (English LTR)
+   ============================================ */
+
+/* ============================================
+   Filter Section
+   ============================================ */
+
+.filter-section {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+}
+
+.filter-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.filter-label {
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  padding-top: 0.5rem;
+  min-width: fit-content;
+}
+
+/* ============================================
+   Keyword & City Filter Buttons
+   ============================================ */
+
+.keyword-btn, .city-btn {
+  border-radius: var(--radius-full);
+  padding: 0.4rem 1rem;
+  margin: 0.2rem;
+  border: 2px solid var(--border);
+  background: var(--bg-body);
+  color: var(--text-primary);
+  transition: all var(--transition);
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.keyword-btn:hover, .city-btn:hover {
+  border-color: var(--primary);
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--text-primary);
+}
+
+.keyword-btn.active, .keyword-btn[aria-pressed="true"], .city-btn.active, .city-btn[aria-pressed="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+/* ============================================
+   Chart Cards
+   ============================================ */
+
+.chart-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  background: rgba(59, 130, 246, 0.03);
+}
+
+.chart-card canvas {
+  padding: 1.25rem;
+  flex: 1;
+}
+
+.chart-card .table-responsive {
+  flex: 1;
+}
+
+.chart-card .empty-state {
+  padding: 2rem;
+}
+
+/* ============================================
+   Analytics Cross Table
+   ============================================ */
+
+.analytics-table thead th {
+  text-align: center;
+  vertical-align: middle;
+  font-size: 0.85rem;
+}
+
+.analytics-table tbody td {
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.analytics-table .city-col-header {
+  background: rgba(59, 130, 246, 0.15) !important;
+  color: var(--primary-light) !important;
+  font-weight: 700;
+}
+
+.analytics-table .keyword-cell {
+  background: rgba(251, 191, 36, 0.1);
+  color: var(--warning-bright);
+  font-weight: 700;
+  text-align: left !important;
+  padding-left: 1rem !important;
+}
+
+.analytics-table .category-cell {
+  text-align: left !important;
+  padding-left: 1.25rem !important;
+  color: var(--text-secondary);
+}
+
+.analytics-table .count-cell {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.analytics-table .percentage-cell {
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+.percentage-high {
+  background: var(--success-light);
+  color: var(--success-bright);
+}
+
+.percentage-medium {
+  background: var(--warning-light);
+  color: var(--warning-bright);
+}
+
+.percentage-low {
+  background: rgba(100, 116, 139, 0.15);
+  color: var(--text-muted);
+}
+
+.analytics-table .total-row {
+  background: linear-gradient(135deg, #1e40af, #1e3a8a) !important;
+}
+
+.analytics-table .total-row td {
+  color: #fff !important;
+  font-weight: 700;
+  border: none;
+}
+
+/* ============================================
+   Insights
+   ============================================ */
+
+.insight-item {
+  background: rgba(59, 130, 246, 0.08);
+  border-radius: var(--radius-md);
+  padding: 0.875rem 1rem;
+  margin: 0.5rem 1.25rem;
+  border-left: 4px solid var(--primary);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.insight-item:first-child {
+  margin-top: 1rem;
+}
+
+.insight-item:last-child {
+  margin-bottom: 1rem;
+}
+
+.insight-item.success {
+  background: rgba(16, 185, 129, 0.08);
+  border-left-color: var(--success);
+}
+
+.insight-item.warning {
+  background: rgba(251, 191, 36, 0.08);
+  border-left-color: var(--warning);
+}
+
+.insight-item.info {
+  background: rgba(34, 211, 238, 0.08);
+  border-left-color: var(--info);
+}
+
+.insight-item.purple {
+  background: rgba(139, 92, 246, 0.08);
+  border-left-color: var(--purple);
+}
+
+.insight-item strong {
+  color: var(--primary-light);
+}
+
+.insight-item.success strong {
+  color: var(--success-bright);
+}
+
+.insight-item.warning strong {
+  color: var(--warning-bright);
+}
+
+.insight-item.info strong {
+  color: var(--info);
+}
+
+.insight-item.purple strong {
+  color: #c4b5fd;
+}
+
+.no-insights {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 2rem 1rem;
+  font-size: 0.95rem;
+}
+
+.insight-item.primary {
+  background: rgba(59, 130, 246, 0.08);
+  border-left-color: var(--primary);
+}
+
+.insight-item.primary strong {
+  color: var(--primary-light);
+}
+
+.insight-item.danger {
+  background: rgba(239, 68, 68, 0.08);
+  border-left-color: var(--danger);
+}
+
+.insight-item.danger strong {
+  color: var(--danger-bright);
+}
+
+/* ============================================
+   Keyword Compare Table
+   ============================================ */
+
+#keywordCompareTable {
+  font-size: 0.9rem;
+}
+
+#keywordCompareTable td:first-child {
+  font-weight: 600;
+  color: var(--warning-bright);
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+
+@media (max-width: 992px) {
+  .filter-group {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .filter-label {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .analytics-table {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .analytics-table thead th, .analytics-table tbody td {
+    padding: 0.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .chart-card canvas {
+    padding: 0.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .insight-item {
+    margin: 0.5rem 0.75rem;
+    font-size: 0.85rem;
+  }
+}
+

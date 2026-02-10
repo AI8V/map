@@ -1,0 +1,405 @@
+/* ============================================
+   DataMap Pro - Main Page Styles (English LTR)
+   Data Management
+   ============================================ */
+
+/* ============================================
+   Search Section
+   ============================================ */
+
+.search-section {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border);
+}
+
+/* ============================================
+   Table Section
+   ============================================ */
+
+.table-section {
+  margin-top: 0.5rem;
+}
+
+.table-actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+}
+
+.table-container {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+/* ============================================
+   Table Row Specifics
+   ============================================ */
+
+.record-name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.record-website {
+  font-size: 0.8rem;
+  color: var(--primary-light);
+}
+
+.record-website a {
+  color: var(--primary-light) !important;
+  text-decoration: none;
+}
+
+.record-website a:hover {
+  color: #bfdbfe !important;
+  text-decoration: underline;
+}
+
+.record-city {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.record-city i {
+  color: var(--info);
+}
+
+/* ============================================
+   View Modal - Detail Sections
+   ============================================ */
+
+.detail-section {
+  margin-bottom: 2rem;
+}
+
+.detail-section:last-child {
+  margin-bottom: 0;
+}
+
+.detail-section-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary-light);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.detail-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.detail-value {
+  color: var(--text-primary);
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.detail-value a {
+  color: var(--primary-light) !important;
+  text-decoration: none;
+}
+
+.detail-value a:hover {
+  text-decoration: underline;
+}
+
+/* ============================================
+   View Modal - Business Image
+   ============================================ */
+
+.business-image-container {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin-bottom: 1rem;
+  max-height: 200px;
+}
+
+.business-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.business-image-placeholder {
+  width: 100%;
+  height: 150px;
+  background: var(--bg-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 3rem;
+}
+
+/* ============================================
+   View Modal - Reviews
+   ============================================ */
+
+.review-item {
+  background: var(--bg-body);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  border-left: 4px solid var(--primary);
+}
+
+.review-item:last-child {
+  margin-bottom: 0;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.review-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.review-score.positive {
+  background: var(--success-light);
+  color: var(--success-bright);
+}
+
+.review-score.neutral {
+  background: var(--warning-light);
+  color: var(--warning-bright);
+}
+
+.review-score.negative {
+  background: var(--danger-light);
+  color: var(--danger-bright);
+}
+
+.review-date {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.review-text {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ============================================
+   View Modal - Status Badges
+   ============================================ */
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.status-badge.verified {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--success-bright);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.status-badge.unverified {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--danger-bright);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.status-badge.open {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--success-bright);
+}
+
+.status-badge.closed {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--danger-bright);
+}
+
+.status-badge.temp-closed {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--warning-bright);
+}
+
+/* Rating Box in View Modal */
+
+.rating-box {
+  text-align: center;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  margin-bottom: 1rem;
+}
+
+.rating-box .rating-stars {
+  color: #fbbf24;
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.rating-box .rating-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #fbbf24;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.rating-box .rating-count {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 0;
+}
+
+.detail-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--primary-light);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.detail-meta {
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+/* Aliases for badge classes used in app.js */
+
+.badge-category {
+  background: rgba(99, 102, 241, 0.2);
+  color: #c4b5fd;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-full);
+  font-weight: 500;
+  font-size: 0.8rem;
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  display: inline-block;
+}
+
+.badge-keyword {
+  background: rgba(251, 191, 36, 0.15);
+  color: var(--warning-bright);
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-full);
+  font-weight: 500;
+  font-size: 0.8rem;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  display: inline-block;
+}
+
+/* ============================================
+   View Modal - Rating Display
+   ============================================ */
+
+.rating-display {
+  text-align: center;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+}
+
+.rating-display-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #fbbf24;
+  line-height: 1;
+}
+
+.rating-display-stars {
+  color: #fbbf24;
+  font-size: 1.2rem;
+  margin: 0.5rem 0;
+}
+
+.rating-display-count {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+
+@media (max-width: 992px) {
+  .search-section .row {
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .table-container {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .search-section {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 576px) {
+  .table-actions-bar {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+}
+

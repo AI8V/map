@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html data-bs-theme="dark" lang="en" data-bss-forced-theme="dark" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' https: data:; connect-src 'self';">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Import Data - DataMap Pro</title>
+    <meta name="description" content="Import and clean Google Maps data - DataMap Pro">
+    <link rel="apple-touch-icon" type="image/png" sizes="180x180" href="assets/img/fav180.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/fav16.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/fav16D.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/fav32.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/fav32D.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="180x180" href="assets/img/fav180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="assets/img/icon-512.png">
+    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
+    <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:400,400i,600,600i,800,800i&amp;display=swap">
+    <link rel="stylesheet" href="assets/css/common.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="assets/css/import.css">
+</head>
+
+<body>    <!-- Skip Link -->
+    <a href="#mainContent" class="skip-link">Skip to main content</a>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay d-none" id="loadingOverlay" role="status" aria-live="polite"
+        aria-label="Processing data">
+        <div class="text-center">
+            <div class="spinner-custom" aria-hidden="true"></div>
+            <p class="loading-text" id="loadingText">Processing data...</p>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer" role="region" aria-label="Notifications" aria-live="polite"></div>
+
+    <!-- Header -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark sticky-top" aria-label="Main navigation">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <i class="bi bi-database-gear me-2" aria-hidden="true"></i>
+                    DataMap Pro
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="import.html" aria-current="page">
+                                <i class="bi bi-cloud-upload me-1" aria-hidden="true"></i>
+                                Import
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">
+                                <i class="bi bi-table me-1" aria-hidden="true"></i>
+                                Data Management
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="analytics.html">
+                                <i class="bi bi-graph-up me-1" aria-hidden="true"></i>
+                                Analytics
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="export.html">
+                                <i class="bi bi-download me-1" aria-hidden="true"></i>
+                                Export
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="d-flex align-items-center gap-3 ms-3">
+                        <span class="badge bg-light text-dark" id="navRecordCount" aria-label="Total records">
+                            <i class="bi bi-archive me-1" aria-hidden="true"></i>
+                            <span id="navTotalRecords">0</span> records
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container py-4" id="mainContent">
+
+        <h1 class="page-title">
+            <i class="bi bi-cloud-upload me-2" aria-hidden="true"></i>
+            Import &amp; Clean Data
+        </h1>
+        <p class="page-subtitle">Upload your Google Maps Excel export and it will be automatically cleaned and merged</p>
+
+        <!-- Step 1: Upload Section -->
+        <section aria-labelledby="uploadHeading" class="step-section" id="stepUpload">
+            <div class="step-header">
+                <span class="step-number">1</span>
+                <h2 id="uploadHeading" class="step-title">Upload File</h2>
+            </div>
+
+            <div class="step-content">
+                <div class="row g-3 mb-4">
+                    <div class="col-md-12">
+                        <label class="form-label fw-bold" for="keywordInput">
+                            <i class="bi bi-key me-1" aria-hidden="true"></i>
+                            Search Keyword Used <span class="text-danger" aria-label="Required">*</span>
+                        </label>
+                        <input type="text" class="form-control" id="keywordInput"
+                            placeholder="Ex: Marketing agency Riyadh" required aria-required="true">
+                    </div>
+                </div>
+
+                <!-- Drop Zone -->
+                <div class="drop-zone" id="dropZone" role="button" tabindex="0"
+                    aria-label="Click or drag an Excel file here to upload">
+                    <div class="drop-zone-content">
+                        <i class="bi bi-file-earmark-excel drop-zone-icon" aria-hidden="true"></i>
+                        <h3 class="drop-zone-title">Drag your Excel file here</h3>
+                        <p class="drop-zone-text">or click to select a file</p>
+                        <p class="drop-zone-formats">Supported formats: .xlsx, .xls, .csv</p>
+                    </div>
+                    <input type="file" id="fileInput" class="d-none"
+                        accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv">
+                </div>
+
+                <!-- File Info (appears after file selection) -->
+                <div class="file-info d-none" id="fileInfo">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-file-earmark-check text-success fs-3 me-3" aria-hidden="true"></i>
+                            <div>
+                                <p class="file-name mb-0" id="fileName"></p>
+                                <small class="file-size text-muted" id="fileSize"></small>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline-danger btn-sm" onclick="removeFile()"
+                            aria-label="Remove file">
+                            <i class="bi bi-x-lg" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Upload Button -->
+                <div class="text-center mt-4">
+                    <button class="btn btn-primary btn-lg px-5" id="btnProcess" onclick="processFile()" disabled>
+                        <i class="bi bi-gear me-2" aria-hidden="true"></i>
+                        Process File
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 2: Import Summary (Hidden initially) -->
+        <section aria-labelledby="summaryHeading" class="step-section d-none" id="stepSummary">
+            <div class="step-header">
+                <span class="step-number">2</span>
+                <h2 id="summaryHeading" class="step-title">Import Summary</h2>
+            </div>
+
+            <div class="step-content">
+                <div class="row g-3" id="summaryCards">
+                    <div class="col-lg-3 col-md-6">
+                        <article class="summary-card">
+                            <div class="d-flex align-items-center">
+                                <div class="summary-icon blue" aria-hidden="true">
+                                    <i class="bi bi-file-earmark-text"></i>
+                                </div>
+                                <div class="ms-3">
+                                    <p class="summary-value" id="summaryTotal">0</p>
+                                    <p class="summary-label">Total Records</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <article class="summary-card">
+                            <div class="d-flex align-items-center">
+                                <div class="summary-icon green" aria-hidden="true">
+                                    <i class="bi bi-plus-circle"></i>
+                                </div>
+                                <div class="ms-3">
+                                    <p class="summary-value" id="summaryNew">0</p>
+                                    <p class="summary-label">New Records</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <article class="summary-card">
+                            <div class="d-flex align-items-center">
+                                <div class="summary-icon orange" aria-hidden="true">
+                                    <i class="bi bi-copy"></i>
+                                </div>
+                                <div class="ms-3">
+                                    <p class="summary-value" id="summaryDuplicates">0</p>
+                                    <p class="summary-label">Duplicate Records</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <article class="summary-card">
+                            <div class="d-flex align-items-center">
+                                <div class="summary-icon purple" aria-hidden="true">
+                                    <i class="bi bi-tags"></i>
+                                </div>
+                                <div class="ms-3">
+                                    <p class="summary-value" id="summaryCategories">0</p>
+                                    <p class="summary-label">Different Categories</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 3: Duplicates (Hidden initially, shows only if duplicates found) -->
+        <section aria-labelledby="duplicatesHeading" class="step-section d-none" id="stepDuplicates">
+            <div class="step-header">
+                <span class="step-number">3</span>
+                <h2 id="duplicatesHeading" class="step-title">
+                    Duplicate Records
+                    <span class="badge bg-warning text-dark ms-2" id="duplicatesBadge">0</span>
+                </h2>
+            </div>
+
+            <div class="step-content">
+                <div class="alert alert-warning d-flex align-items-center" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill me-3 fs-4" aria-hidden="true"></i>
+                    <div>
+                        Duplicate records were found that already exist in the database.
+                        Choose how you want to handle them.
+                    </div>
+                </div>
+
+                <!-- Duplicate Actions -->
+                <div class="d-flex flex-wrap gap-2 mb-4" role="group" aria-label="Duplicate handling options">
+                    <button class="btn btn-outline-danger" id="btnSkipAll" onclick="handleDuplicates('skip')">
+                        <i class="bi bi-skip-forward me-1" aria-hidden="true"></i>
+                        Skip All Duplicates
+                    </button>
+                    <button class="btn btn-outline-warning" id="btnAddAll" onclick="handleDuplicates('addMarked')">
+                        <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
+                        Add All as Duplicates
+                    </button>
+                    <button class="btn btn-outline-primary active" id="btnManual" onclick="handleDuplicates('manual')">
+                        <i class="bi bi-hand-index me-1" aria-hidden="true"></i>
+                        Manual Selection
+                    </button>
+                </div>
+
+                <!-- Duplicates Table -->
+                <div id="duplicatesTableWrapper">
+                    <p class="text-muted mb-3">
+                        <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
+                        Click on a record to select or deselect it
+                    </p>
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="duplicatesTable" aria-label="Duplicate records table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Name</th>
+                                    <th scope="col">City</th>
+                                    <th scope="col">Phone</th>
+                                    <th scope="col">Category</th>
+                                    <th scope="col">Duplicate Of</th>
+                                    <th scope="col" style="width: 60px;">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="duplicatesBody">
+                                <!-- Duplicates will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 4: Categories Review -->
+        <section aria-labelledby="categoriesHeading" class="step-section d-none" id="stepCategories">
+            <div class="step-header">
+                <span class="step-number" id="categoriesStepNum">4</span>
+                <h2 id="categoriesHeading" class="step-title">Review Categories</h2>
+            </div>
+
+            <div class="step-content">
+                <p class="text-muted mb-3">
+                    Review the categories found in the file and keep the relevant ones. Categories unrelated to your search goal can be excluded.
+                </p>
+
+                <div class="d-flex flex-wrap gap-2 mb-4" role="group" aria-label="Category actions">
+                    <button class="btn btn-outline-success btn-sm" onclick="selectAllCategories(true)">
+                        <i class="bi bi-check-all me-1" aria-hidden="true"></i>
+                        Keep All
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm" onclick="invertCategorySelection()">
+                        <i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i>
+                        Invert Selection
+                    </button>
+                </div>
+
+                <div class="categories-grid" id="categoriesGrid" role="group"
+                    aria-label="Categories available for review">
+                    <!-- Categories will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 5: Cities Summary -->
+        <section aria-labelledby="citiesHeading" class="step-section d-none" id="stepCities">
+            <div class="step-header">
+                <span class="step-number" id="citiesStepNum">5</span>
+                <h2 id="citiesHeading" class="step-title">Detected Cities</h2>
+            </div>
+
+            <div class="step-content">
+                <div class="cities-summary" id="citiesSummary" role="list" aria-label="Detected cities summary">
+                    <!-- Cities will be loaded here -->
+                </div>
+
+                <!-- Unknown cities alert -->
+                <div class="alert alert-info d-none mt-3" id="unknownCitiesAlert" role="alert">
+                    <i class="bi bi-info-circle-fill me-2" aria-hidden="true"></i>
+                    <span id="unknownCitiesCount">0</span> record(s) could not have their city identified. You can edit them later from the Data Management page.
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 6: Final Confirmation -->
+        <section aria-labelledby="confirmHeading" class="step-section d-none" id="stepConfirm">
+            <div class="step-header">
+                <span class="step-number" id="confirmStepNum">6</span>
+                <h2 id="confirmHeading" class="step-title">Final Confirmation</h2>
+            </div>
+
+            <div class="step-content">
+                <div class="confirm-box">
+                    <div class="confirm-summary">
+                        <div class="confirm-item">
+                            <i class="bi bi-plus-circle-fill text-success" aria-hidden="true"></i>
+                            <span><strong id="confirmNewCount">0</strong> new records will be added</span>
+                        </div>
+                        <div class="confirm-item">
+                            <i class="bi bi-geo-alt-fill text-info" aria-hidden="true"></i>
+                            <span>In <strong id="confirmCityCount">0</strong> cities</span>
+                        </div>
+                        <div class="confirm-item">
+                            <i class="bi bi-tags-fill text-purple" aria-hidden="true"></i>
+                            <span>Under <strong id="confirmCategoryCount">0</strong> categories</span>
+                        </div>
+                        <div class="confirm-item">
+                            <i class="bi bi-key-fill text-warning" aria-hidden="true"></i>
+                            <span>Keyword: <strong id="confirmKeyword"></strong></span>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button class="btn btn-success btn-lg px-5" id="btnConfirmImport"
+                            onclick="confirmImport()">
+                            <i class="bi bi-check-circle me-2" aria-hidden="true"></i>
+                            Add Clean Records to Database
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Import History -->
+        <section aria-labelledby="historyHeading" class="step-section mt-5">
+            <div class="step-header">
+                <i class="bi bi-clock-history fs-4" aria-hidden="true"></i>
+                <h2 id="historyHeading" class="step-title">Previous Import History</h2>
+            </div>
+
+            <div class="step-content">
+                <div class="table-responsive">
+                    <table class="table table-hover" id="historyTable" aria-label="Previous import history">
+                        <thead>
+                            <tr>
+                                <th scope="col">Date</th>
+                                <th scope="col">Keyword</th>
+                                <th scope="col">Records Added</th>
+                                <th scope="col">Duplicates</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyBody">
+                            <!-- History will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="empty-state d-none" id="historyEmpty">
+                    <i class="bi bi-inbox" aria-hidden="true"></i>
+                    <h3>No previous imports</h3>
+                    <p>Start by uploading your first Excel file</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js')
+                .then(reg => console.log('[App] SW registered'))
+                .catch(err => console.error('[App] SW registration failed:', err));
+        }
+    </script>
+    <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/db.js"></script>
+    <script src="assets/js/cities.js"></script>
+    <script src="assets/js/xlsx.full.min.js"></script>
+    <script src="assets/js/import.js"></script>
+</body>
+
+</html>
